@@ -54,6 +54,10 @@ No es obligatorio instalar Maven porque el repositorio incluye Maven Wrapper.
 2. Ejecuta [database/inventario_seguro.sql](database/inventario_seguro.sql).
 3. Verifica que existan la base `inventario_seguro` y las tablas `categoria` y `producto`.
 
+Para cargar 30 registros de demostración, ejecuta después
+[database/datos_productos_demo.sql](database/datos_productos_demo.sql). El script agrega diez
+productos por categoría y puede repetirse sin duplicarlos.
+
 El procedimiento `SP_LISTAR_PRODUCTOS` se crea o actualiza automáticamente al iniciar la aplicación mediante `src/main/resources/db/procedures.sql`.
 
 ## Configuración segura
