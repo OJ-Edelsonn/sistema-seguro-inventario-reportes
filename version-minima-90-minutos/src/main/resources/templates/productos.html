@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventario en 90 minutos</title>
+</head>
+<body>
+    <h1>Productos</h1>
+    <p>
+        Usuario: <strong sec:authentication="name">usuario</strong>
+        <span sec:authorize="hasRole('ADMIN')">(ADMIN)</span>
+        <span sec:authorize="hasRole('USER')">(USER)</span>
+    </p>
+
+    <form method="get" th:action="@{/productos}">
+        <input name="nombre" placeholder="Buscar" th:value="${nombre}">
+        <button type="submit">Buscar</button>
+    </form>
+
+    <p>
+        <a th:href="@{/api/productos}" target="_blank">JSON</a>
+        <a th:href="@{/reportes/productos.csv}">CSV</a>
+    </p>
+
+    <table border="1" cellpadding="6">
+        <thead><tr><th>ID</th><th>Nombre</th><th>Categoría</th><th>Stock</th></tr></thead>
+        <tbody>
+            <tr th:each="producto : ${productos}">
+                <td th:text="${producto.idProducto}"></td>
+                <td th:text="${producto.nombre}"></td>
+                <td th:text="${producto.categoria.nombre}"></td>
+                <td th:text="${producto.stock}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <form method="post" th:action="@{/logout}">
+        <button type="submit">Cerrar sesión</button>
+    </form>
+</body>
+</html>
