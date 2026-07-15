@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Productos | Inventario Seguro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+          crossorigin="anonymous">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/navegacion :: barra}"></div>
+
+    <main class="container py-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+            <div>
+                <p class="text-primary fw-semibold mb-1">Gestión de inventario</p>
+                <h1 class="h2 mb-0" th:text="${tituloListado}">Productos registrados</h1>
+            </div>
+            <a class="btn btn-primary" sec:authorize="hasRole('ADMIN')"
+               th:href="@{/productos/nuevo}">Registrar producto</a>
+        </div>
+
+        <div class="alert alert-success alert-dismissible fade show" role="alert" th:if="${mensajeExito}">
+            <span th:text="${mensajeExito}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert" th:if="${mensajeError}">
+            <span th:text="${mensajeError}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+
+        <section class="card border-0 shadow-sm mb-4">
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-lg-7">
+                        <form class="row g-2" method="get" th:action="@{/productos}">
+                            <div class="col-sm-8">
+                                <label for="nombre" class="visually-hidden">Nombre del producto</label>
+                                <input class="form-control" id="nombre" name="nombre" type="search"
+                                       placeholder="Buscar por nombre" th:value="${nombreBusqueda}">
+                            </div>
+                            <div class="col-sm-4 d-grid d-sm-flex gap-2">
+                                <button class="btn btn-outline-primary" type="submit">Buscar</button>
+                                <a class="btn btn-outline-secondary" th:href="@{/productos}">Limpiar</a>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-lg-5">
+                        <form class="row g-2 justify-content-lg-end" method="get"
+                              th:action="@{/productos/stock-bajo}">
+                            <div class="col-sm-6">
+                                <label for="stockMaximo" class="visually-hidden">Stock máximo</label>
+                                <input class="form-control" id="stockMaximo" name="stockMaximo" type="number"
+                                       min="0" placeholder="Stock máximo" th:value="${stockMaximo}">
+                            </div>
+                            <div class="col-sm-auto d-grid">
+                                <button class="btn btn-warning" type="submit">Ver stock bajo</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card border-0 shadow-sm mb-4">
+            <div class="card-body d-flex flex-wrap align-items-center gap-2">
+                <span class="fw-semibold me-2">Exportar inventario:</span>
+                <a class="btn btn-sm btn-outline-secondary" th:href="@{/api/productos}" target="_blank">JSON</a>
+                <a class="btn btn-sm btn-outline-success" th:href="@{/reportes/productos/csv}">CSV</a>
+                <a class="btn btn-sm btn-outline-success" th:href="@{/reportes/productos/excel}">Excel</a>
+                <a class="btn btn-sm btn-outline-info" th:href="@{/reportes/productos/xml}">XML</a>
+                <a class="btn btn-sm btn-outline-danger" th:href="@{/reportes/productos/pdf}" target="_blank">PDF</a>
+            </div>
+        </section>
+
+        <section class="card border-0 shadow-sm">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Producto</th>
+                                <th scope="col">Categoría</th>
+                                <th scope="col">Stock</th>
+                                <th scope="col">Precio</th>
+                                <th scope="col">Estado</th>
+                                <th scope="col">Registro</th>
+                                <th scope="col" class="text-end">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="producto : ${productos}">
+                                <td th:text="${producto.idProducto}">1</td>
+                                <td>
+                                    <span class="fw-semibold" th:text="${producto.nombre}">Producto</span>
+                                </td>
+                                <td th:text="${producto.categoria.nombre}">Categoría</td>
+                                <td>
+                                    <span class="badge"
+                                          th:classappend="${producto.stock <= stockMaximo} ? ' text-bg-warning' : ' text-bg-secondary'"
+                                          th:text="${producto.stock}">0</span>
+                                </td>
+                                <td th:text="|S/ ${producto.precio}|">S/ 0.00</td>
+                                <td>
+                                    <span class="badge"
+                                          th:classappend="${producto.estado} ? ' text-bg-success' : ' text-bg-secondary'"
+                                          th:text="${producto.estado} ? 'Activo' : 'Inactivo'">Activo</span>
+                                </td>
+                                <td th:text="${producto.fechaRegistro}">2026-01-01</td>
+                                <td>
+                                    <div class="d-flex justify-content-end flex-wrap gap-1">
+                                        <a class="btn btn-sm btn-outline-info"
+                                           th:href="@{/productos/detalle/{idProducto}(idProducto=${producto.idProducto})}">
+                                            Detalle
+                                        </a>
+                                        <a class="btn btn-sm btn-outline-primary" sec:authorize="hasRole('ADMIN')"
+                                           th:href="@{/productos/editar/{idProducto}(idProducto=${producto.idProducto})}">
+                                            Editar
+                                        </a>
+                                        <form method="post" sec:authorize="hasRole('ADMIN')"
+                                              th:action="@{/productos/eliminar/{idProducto}(idProducto=${producto.idProducto})}"
+                                              onsubmit="return confirm('¿Deseas eliminar este producto?');">
+                                            <button class="btn btn-sm btn-outline-danger" type="submit">Eliminar</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(productos)}">
+                                <td colspan="8" class="text-center text-secondary py-5">
+                                    No se encontraron productos para esta consulta.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <a class="btn btn-link px-0 mt-3" th:if="${vistaStockBajo}" th:href="@{/productos}">
+            Volver a todos los productos
+        </a>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+            crossorigin="anonymous"></script>
+</body>
+</html>

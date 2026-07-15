@@ -1,0 +1,72 @@
+<jasperReport name="ProductosReport"
+              language="java"
+              pageWidth="842"
+              pageHeight="595"
+              orientation="Landscape"
+              whenNoDataType="AllSectionsNoDetail"
+              columnWidth="802"
+              leftMargin="20"
+              rightMargin="20"
+              topMargin="20"
+              bottomMargin="20"
+              uuid="5c4d8d4e-7f19-4a50-96df-1b8cc27a63a4">
+
+    <style name="Base" default="true" fontName="SansSerif" fontSize="8.0"/>
+    <style name="Encabezado" mode="Opaque" backcolor="#0B4F9C" forecolor="#FFFFFF"
+           fontName="SansSerif" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle"/>
+
+    <parameter name="FECHA_GENERACION" class="java.lang.String"/>
+
+    <field name="idProducto" class="java.lang.Long"/>
+    <field name="nombre" class="java.lang.String"/>
+    <field name="descripcion" class="java.lang.String"/>
+    <field name="categoria" class="com.son.inventario.entity.Categoria"/>
+    <field name="stock" class="java.lang.Integer"/>
+    <field name="precio" class="java.math.BigDecimal"/>
+    <field name="estado" class="java.lang.Boolean"/>
+    <field name="fechaRegistro" class="java.time.LocalDate"/>
+
+    <title height="62">
+        <element kind="staticText" uuid="08a1f12d-5e58-4827-a404-9d6ea60aaac9"
+                 x="0" y="0" width="802" height="32" fontSize="18.0" bold="true"
+                 forecolor="#0B4F9C" hTextAlign="Center" vTextAlign="Middle">
+            <text><![CDATA[REPORTE DE INVENTARIO DE PRODUCTOS]]></text>
+        </element>
+        <element kind="textField" uuid="a323ec86-4e91-480e-b706-059fda0ce36a"
+                 x="0" y="36" width="802" height="18" fontSize="9.0"
+                 forecolor="#4B5563" hTextAlign="Center" vTextAlign="Middle">
+            <expression><![CDATA["Generado: " + $P{FECHA_GENERACION}]]></expression>
+        </element>
+    </title>
+
+    <columnHeader height="30">
+        <element kind="staticText" uuid="8cfc7c29-579d-48d2-858a-6c5e36bac946" x="0" y="0" width="40" height="26" style="Encabezado"><text><![CDATA[ID]]></text></element>
+        <element kind="staticText" uuid="eabce021-bd3a-4771-aa63-925dd27e85a3" x="40" y="0" width="130" height="26" style="Encabezado"><text><![CDATA[Nombre]]></text></element>
+        <element kind="staticText" uuid="58385d83-ddc4-4543-9192-cce6ef15b35d" x="170" y="0" width="210" height="26" style="Encabezado"><text><![CDATA[Descripción]]></text></element>
+        <element kind="staticText" uuid="01ae1010-98b7-474f-b436-f921598013ed" x="380" y="0" width="110" height="26" style="Encabezado"><text><![CDATA[Categoría]]></text></element>
+        <element kind="staticText" uuid="2338ddba-3046-460f-a4d2-134606304d23" x="490" y="0" width="55" height="26" style="Encabezado"><text><![CDATA[Stock]]></text></element>
+        <element kind="staticText" uuid="e39d3adc-c348-4d0b-81c6-466c206338e9" x="545" y="0" width="80" height="26" style="Encabezado"><text><![CDATA[Precio]]></text></element>
+        <element kind="staticText" uuid="8d754bec-eb6b-428f-94ee-a6567dfcd260" x="625" y="0" width="70" height="26" style="Encabezado"><text><![CDATA[Estado]]></text></element>
+        <element kind="staticText" uuid="9d72f929-3817-47fe-9159-a80b03b37a1c" x="695" y="0" width="107" height="26" style="Encabezado"><text><![CDATA[Registro]]></text></element>
+    </columnHeader>
+
+    <detail>
+        <band height="28">
+            <element kind="textField" uuid="3beb8a6d-c214-48f5-a51b-c9dfd5ae3f90" x="0" y="1" width="40" height="24" hTextAlign="Center" vTextAlign="Middle"><expression><![CDATA[$F{idProducto}]]></expression></element>
+            <element kind="textField" uuid="aa3e56bb-dd85-437d-a54c-bd20170e684a" x="40" y="1" width="130" height="24" vTextAlign="Middle"><expression><![CDATA[$F{nombre}]]></expression></element>
+            <element kind="textField" uuid="c63e394b-f6b4-4ed5-8cbb-6fa13f638a9e" x="170" y="1" width="210" height="24" vTextAlign="Middle"><expression><![CDATA[$F{descripcion} == null ? "" : $F{descripcion}]]></expression></element>
+            <element kind="textField" uuid="78bd7879-211e-4e47-80fd-77378603b7af" x="380" y="1" width="110" height="24" vTextAlign="Middle"><expression><![CDATA[$F{categoria}.getNombre()]]></expression></element>
+            <element kind="textField" uuid="6b918dc4-d45d-4c74-abdb-29e112212878" x="490" y="1" width="55" height="24" hTextAlign="Center" vTextAlign="Middle"><expression><![CDATA[$F{stock}]]></expression></element>
+            <element kind="textField" uuid="72c51da7-0662-4c23-90c5-c1e2217b3df4" x="545" y="1" width="80" height="24" hTextAlign="Right" vTextAlign="Middle"><expression><![CDATA[$F{precio} == null ? "" : "S/ " + $F{precio}.toString()]]></expression></element>
+            <element kind="textField" uuid="f7be97a3-f2b2-4563-8721-5347fd806ef3" x="625" y="1" width="70" height="24" hTextAlign="Center" vTextAlign="Middle"><expression><![CDATA[java.lang.Boolean.TRUE.equals($F{estado}) ? "Activo" : "Inactivo"]]></expression></element>
+            <element kind="textField" uuid="06fe4a47-e508-4aa5-be6f-aec8b661eec3" x="695" y="1" width="107" height="24" hTextAlign="Center" vTextAlign="Middle"><expression><![CDATA[$F{fechaRegistro} == null ? "" : $F{fechaRegistro}.toString()]]></expression></element>
+        </band>
+    </detail>
+
+    <pageFooter height="24">
+        <element kind="textField" uuid="183ad16a-94e6-4204-afd6-b714d0a1d016"
+                 x="602" y="4" width="200" height="16" hTextAlign="Right">
+            <expression><![CDATA["Página " + $V{PAGE_NUMBER}]]></expression>
+        </element>
+    </pageFooter>
+</jasperReport>

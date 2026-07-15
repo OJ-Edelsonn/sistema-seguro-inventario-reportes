@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detalle del producto | Inventario Seguro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+          crossorigin="anonymous">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/navegacion :: barra}"></div>
+
+    <main class="container py-4">
+        <div class="detail-container mx-auto">
+            <p class="text-primary fw-semibold mb-1">Detalle del producto</p>
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+                <h1 class="h2 mb-0" th:text="${producto.nombre}">Producto</h1>
+                <span class="badge fs-6"
+                      th:classappend="${producto.estado} ? ' text-bg-success' : ' text-bg-secondary'"
+                      th:text="${producto.estado} ? 'Activo' : 'Inactivo'">Activo</span>
+            </div>
+
+            <section class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <dl class="row mb-0 detail-list">
+                        <dt class="col-sm-4">Identificador</dt>
+                        <dd class="col-sm-8" th:text="${producto.idProducto}">1</dd>
+
+                        <dt class="col-sm-4">Categoría</dt>
+                        <dd class="col-sm-8" th:text="${producto.categoria.nombre}">Categoría</dd>
+
+                        <dt class="col-sm-4">Descripción</dt>
+                        <dd class="col-sm-8"
+                            th:text="${#strings.isEmpty(producto.descripcion) ? 'Sin descripción' : producto.descripcion}">
+                            Descripción
+                        </dd>
+
+                        <dt class="col-sm-4">Stock disponible</dt>
+                        <dd class="col-sm-8" th:text="${producto.stock}">0</dd>
+
+                        <dt class="col-sm-4">Precio</dt>
+                        <dd class="col-sm-8" th:text="|S/ ${producto.precio}|">S/ 0.00</dd>
+
+                        <dt class="col-sm-4">Fecha de registro</dt>
+                        <dd class="col-sm-8" th:text="${producto.fechaRegistro}">2026-01-01</dd>
+                    </dl>
+                </div>
+                <div class="card-footer bg-white border-0 px-4 pb-4 d-flex justify-content-end gap-2">
+                    <a class="btn btn-outline-secondary" th:href="@{/productos}">Volver</a>
+                    <a class="btn btn-primary" sec:authorize="hasRole('ADMIN')"
+                       th:href="@{/productos/editar/{idProducto}(idProducto=${producto.idProducto})}">
+                        Editar producto
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

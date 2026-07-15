@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+    <nav class="navbar navbar-dark bg-primary shadow-sm" th:fragment="barra">
+        <div class="container d-flex flex-wrap gap-2">
+            <a class="navbar-brand fw-semibold" th:href="@{/}">Inventario Seguro</a>
+            <div class="d-flex flex-wrap align-items-center justify-content-end gap-2 ms-auto">
+                <a class="btn btn-sm btn-outline-light" th:href="@{/}">Inicio</a>
+                <a class="btn btn-sm btn-outline-light" th:href="@{/productos}">Productos</a>
+                <span class="text-white small">
+                    <span sec:authentication="name">usuario</span>
+                    <span sec:authorize="hasRole('ADMIN')" class="badge text-bg-warning ms-1">ADMIN</span>
+                    <span sec:authorize="hasRole('USER')" class="badge text-bg-info ms-1">USER</span>
+                </span>
+                <form method="post" th:action="@{/logout}">
+                    <button class="btn btn-sm btn-light" type="submit">Cerrar sesión</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+</body>
+</html>

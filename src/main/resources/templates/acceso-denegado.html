@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Acceso denegado | Inventario Seguro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+          crossorigin="anonymous">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <main class="container py-5">
+        <section class="error-container card border-0 shadow-sm mx-auto text-center">
+            <div class="card-body p-5">
+                <p class="display-4 fw-bold text-danger mb-2">403</p>
+                <h1 class="h3">Acceso denegado</h1>
+                <p class="text-secondary mt-3">
+                    Tu usuario está autenticado, pero no posee el rol necesario para realizar esta operación.
+                </p>
+                <a class="btn btn-primary mt-2" th:href="@{/productos}">Volver a productos</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
